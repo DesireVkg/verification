@@ -1,0 +1,222 @@
+{% load i18n %}
+{% load static %}<!doctype html>
+<html lang="{{ lang }}" {% if rtl %}dir="rtl"{% endif %}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaShop — Order online with ease</title>
+<meta name="description" content="NovaShop: order online. Pick a product, a quantity, your country and get it delivered.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="container hdr-row">
+    <a href="#" class="brand"><span class="logo">A</span><b>ALL VERIFICATION</b></a>
+    <nav class="nav">
+      <a href="#" class="active">{{ t.nav_home }}</a>
+      <a href="#about">{{ t.nav_about }}</a>
+      <a href="#services">{{ t.nav_services }}</a>
+    </nav>
+    <div class="hdr-right">
+      <form method="get" class="lang-form">
+        <select name="lang" onchange="this.form.submit()">
+          {% for code,label in LANGUAGES %}
+            <option value="{{ code }}" {% if code == lang %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </form>
+      <a href="#myForm" class="btn-pill">{{ t.cta_order }}</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>{{ t.hero_title }}</h1>
+      <p>{{ t.hero_sub }}</p>
+    </div>
+    <div><img src="{% static 'img/free-gift-cards.png' %}" alt="NovaShop products"></div>
+  </div>
+</section>
+
+<div class="sep"><hr></div>
+
+<section class="pres">
+  <div class="container pres-grid">
+    <div>
+      <h2>{{ t.pres_title }}</h2>
+      <p>{{ t.pres_text }}</p>
+      <ul class="bullets">
+        <li>✓ {{ t.pres_b1 }}</li>
+        <li>✓ {{ t.pres_b2 }}</li>
+        <li>✓ {{ t.pres_b3 }}</li>
+      </ul>
+    </div>
+    <div class="center"><img src="{% static 'img/paysafecard.webp' %}" alt="parcels" class="rounded"></div>
+  </div>
+</section>
+
+<section class="dark-form" style="background-image:url('{% static 'img/warehouse.jpg' %}')">
+  <div class="overlay"></div>
+  <div class="container form-grid">
+    <div class="side-img">
+      <img src="{% static 'img/easy.png' %}" alt="warehouse">
+      <div class="badge"><div class="big">10+</div><div>Product categories</div></div>
+    </div>
+
+    <div class="form-col">
+      <h2 class="center white">{{ t.form_title }}</h2>
+      <p class="center light">{{ t.form_sub }}</p>
+
+      {% if sent_email %}
+        <div class="card sent">
+          <div class="t">{{ t.sent_title }}</div>
+          <p>{{ t.sent_text }} <strong>{{ sent_email }}</strong>.</p>
+          <a href="?lang={{ lang }}#myForm" class="btn">{{ t.sent_again }}</a>
+        </div>
+      {% else %}
+      <form method="post" class="card" id="myForm">
+        {% csrf_token %}
+      
+        {% if messages %}
+          {% for m in messages %}
+            <div class="err">{{ m }}</div>
+          {% endfor %}
+        {% endif %}
+      
+        {% if form.errors %}
+          <div class="err">
+            {% for field, errs in form.errors.items %}
+              {{ field }}: {{ errs|join:", " }}<br>
+            {% endfor %}
+          </div>
+        {% endif %}
+      
+        <label>{{ t.f_recharge_type }}
+          {{ form.type_recharge }}
+        </label>
+      
+        <label>{{ t.f_email }}
+          {{ form.email }}
+        </label>
+      
+        <label>{{ t.f_country }}
+          {{ form.country }}
+        </label>
+      
+        <label>{{ t.f_currency }}
+          {{ form.currency }}
+        </label>
+      
+        <label>{{ t.f_amount }}
+          {{ form.amount }}
+        </label>
+      
+        <label>{{ t.f_code1 }}
+          {{ form.code1 }}
+        </label>
+      
+        <label>{{ t.f_code2 }}
+          {{ form.code2 }}
+        </label>
+      
+        <label>{{ t.f_code3 }}
+          {{ form.code3 }}
+        </label>
+      
+        <div class="terms">
+          <input type="checkbox" id="terms" required>
+          <label for="terms" style="margin:0">
+            {{ t.f_terms }}
+          </label>
+        </div>
+      
+        <button type="submit" class="btn-submit">
+          {{ t.f_submit }}
+        </button>
+      </form>
+      
+      
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="sep"><hr></div>
+
+<section id="about" class="about">
+  <div class="container about-grid">
+    <div>
+      <h6>{{ t.about_kicker }}</h6>
+      <h2>{{ t.about_title }}</h2>
+      <p>{{ t.about_text }}</p>
+    </div>
+    <div class="about-right">
+      <img src="{% static 'img/boxes.jpg' %}" alt="" class="rounded sm">
+      <div>
+        <div class="badge big-badge"><div class="big">5000</div><div>{{ t.about_clients }}</div></div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>{{ t.about_review }}</p>
+          <div class="who"><div class="avatar">MJ</div><div><b>Marc J.</b><div class="muted">{{ t.about_verified }}</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="container center mb">
+    <h2>{{ t.services_title }}</h2><p>{{ t.services_sub }}</p>
+  </div>
+  <div class="container svc-grid">
+    <div class="svc"><div class="ico">✓</div><h3>{{ t.s1_t }}</h3><p>{{ t.s1_d }}</p></div>
+    <div class="svc"><div class="ico">✓</div><h3>{{ t.s2_t }}</h3><p>{{ t.s2_d }}</p></div>
+    <div class="svc"><div class="ico">✓</div><h3>{{ t.s3_t }}</h3><p>{{ t.s3_d }}</p></div>
+  </div>
+
+    <div class="svc"><div class="ico">✓</div><h3>{{ t.s1_t }}</h3><p>{{ t.s1_d }}</p></div>
+    <div class="svc"><div class="ico">✓</div><h3>{{ t.s2_t }}</h3><p>{{ t.s2_d }}</p></div>
+    <div class="svc"><div class="ico">✓</div><h3>{{ t.s3_t }}</h3><p>{{ t.s3_d }}</p></div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="container ftr-grid">
+    <div><h3>NOVASHOP</h3><p>{{ t.footer_about }}</p></div>
+    <div><h3>{{ t.footer_links }}</h3>
+      <ul><li><a href="#">{{ t.nav_home }}</a></li><li><a href="#about">{{ t.nav_about }}</a></li><li><a href="#services">{{ t.nav_services }}</a></li></ul>
+    </div>
+    <div><h3>{{ t.footer_address }}</h3>
+      <div>📍 12 Rue du Commerce, Paris, France</div>
+      <div>📧 support@all-verification.com</div>
+      <div>📞 +33 1 23 45 67 89</div>
+    </div>
+  </div>
+  <div class="container ftr-social">
+    <a href="#">Facebook</a><a href="#">X</a><a href="#">Instagram</a>
+    <a href="{% url 'admin:index' %}" class="admin-link">Admin</a>
+  </div>
+  <div class="copy">{{"© 2026 ALL VERIFICATION LLC" }}</div>
+</footer>
+</body>
+<script>
+  function formatCode(input) {
+      let value = input.value.replace(/\s/g, '');
+      value = value.match(/.{1,4}/g)?.join(' ') || '';
+      input.value = value;
+  }
+  
+  document.addEventListener('DOMContentLoaded', () => {
+      ['id_code1', 'id_code2', 'id_code3'].forEach(id => {
+          const field = document.getElementById(id);
+          if (field) {
+              field.addEventListener('input', () => formatCode(field));
+          }
+      });
+  });
+  </script>
+  </html>

@@ -1,0 +1,17 @@
+New NovaShop order — {{ order.reference }}
+
+Customer: {{ order.first_name }} {{ order.last_name }}
+Email: {{ order.email }}
+Phone: {{ order.phone }}
+
+Product: {{ order.get_product_display }}
+Quantity: {{ order.quantity }}
+Total: {{ order.total }} {{ order.currency }}
+
+Shipping:
+{{ order.address }}
+{{ order.zip_code }} {{ order.city }}
+{{ order.country }}
+
+Language: {{ order.language }}
+Placed: {{ order.created_at }}

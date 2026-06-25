@@ -1,0 +1,119 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-23 05:37+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+#: orders/forms.py:14
+msgid "France"
+msgstr ""
+
+#: orders/forms.py:15
+msgid "Belgique"
+msgstr ""
+
+#: orders/forms.py:16
+msgid "Suisse"
+msgstr ""
+
+#: orders/forms.py:17
+msgid "Luxembourg"
+msgstr ""
+
+#: orders/forms.py:18
+msgid "Canada"
+msgstr ""
+
+#: orders/forms.py:19
+msgid "Allemagne"
+msgstr ""
+
+#: orders/forms.py:20
+msgid "Espagne"
+msgstr ""
+
+#: orders/forms.py:21
+msgid "Italie"
+msgstr ""
+
+#: orders/forms.py:22
+msgid "Portugal"
+msgstr ""
+
+#: orders/forms.py:23
+msgid "Pays-Bas"
+msgstr ""
+
+#: orders/forms.py:24
+msgid "Royaume-Uni"
+msgstr ""
+
+#: orders/forms.py:25
+msgid "États-Unis"
+msgstr ""
+
+#: orders/forms.py:39 templates/orders/home.html:96
+msgid "Type de recharge"
+msgstr ""
+
+#: orders/forms.py:44 templates/orders/home.html:104
+msgid "Pays"
+msgstr ""
+
+#: orders/forms.py:49 templates/orders/home.html:108
+msgid "Devise"
+msgstr ""
+
+#: orders/forms.py:53 templates/orders/home.html:100
+msgid "Email"
+msgstr ""
+
+#: orders/forms.py:54
+msgid "votre@email.com"
+msgstr ""
+
+#: orders/forms.py:57 orders/forms.py:58 templates/orders/home.html:112
+msgid "Montant"
+msgstr ""
+
+#: orders/forms.py:61 orders/forms.py:62 templates/orders/home.html:116
+msgid "Code 1"
+msgstr ""
+
+#: orders/forms.py:66 orders/forms.py:67 templates/orders/home.html:120
+msgid "Code 2"
+msgstr ""
+
+#: orders/forms.py:71 orders/forms.py:72 templates/orders/home.html:124
+msgid "Code 3"
+msgstr ""
+
+#: templates/base.html:8
+msgid "Premium curated products delivered worldwide."
+msgstr ""
+
+#: templates/base.html:34
+msgid "Admin"
+msgstr ""
+
+#: templates/orders/home.html:130
+msgid "J'accepte les termes"
+msgstr ""
+
+#: templates/orders/home.html:133
+msgid "VALIDER"
+msgstr ""
